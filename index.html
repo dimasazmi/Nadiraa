@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Surat permintaan maaf</title>
+  <meta name="claude:search" content="Surat permintaan maaf berbentuk halaman web berbahasa Indonesia. Pembaca membuka amplop biru untuk membaca surat bergaris, lalu bisa memilih memaafkan atau butuh waktu.">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Warna ===== */
+    :root {
+      box-sizing: border-box;
+      color-scheme: light;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+
+      --bg: #dfe8f2;
+      --paper: #fffdf8;
+      --ink: #1f2f52;
+      --line: #c5d6ee;
+      --env: #8fabd4;
+      --flap: #7696c4;
+      --seal: #b8324a;
+    }
+
+    /* Mode gelap mengikuti perangkat */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #121a2a;
+        --paper: #1e2940;
+        --ink: #e9eefb;
+        --line: #34466a;
+        --env: #3d5785;
+        --flap: #4b6798;
+        --seal: #d4566c;
+      }
+    }
+
+    /* Mode gelap yang dipilih manual */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #121a2a;
+      --paper: #1e2940;
+      --ink: #e9eefb;
+      --line: #34466a;
+      --env: #3d5785;
+      --flap: #4b6798;
+      --seal: #d4566c;
+    }
+
+    /* ===== Dasar ===== */
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    * {
+      box-sizing: inherit;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Kalam, cursive;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* ===== Amplop ===== */
+    #cover {
+      width: 100%;
+      max-width: 340px;
+      margin-top: 12vh;
+      text-align: center;
+    }
+
+    #env {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      border: 0;
+      border-radius: 6px;
+      background: var(--env);
+    }
+
+    #env::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--flap);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+    }
+
+    #env span {
+      position: absolute;
+      top: 58%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--seal);
+      color: #fff;
+      font-size: 28px;
+      line-height: 64px;
+    }
+
+    /* ===== Surat ===== */
+    article {
+      width: 100%;
+      max-width: 560px;
+      padding: 32px 24px;
+      border-radius: 4px;
+      background: var(--paper);
+      font-size: 1.1rem;
+      line-height: 32px;
+    }
+
+    article p {
+      margin: 0 0 32px;
+      background: repeating-linear-gradient(
+        transparent 0 31px,
+        var(--line) 31px 32px
+      );
+    }
+
+    h1 {
+      margin: 0 0 32px;
+      font-size: 1.7rem;
+      line-height: 1.3;
+    }
+
+    /* ===== Tombol balasan ===== */
+    .act {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .act button {
+      padding: 8px 18px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      background: none;
+      color: var(--ink);
+    }
+
+    .act .yes {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    article #reply {
+      margin: 24px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Halaman depan: amplop -->
+  <main id="cover">
+    <h1>Ada surat untukmu</h1>
+    <button id="env" aria-label="Buka surat">
+      <span>♥</span>
+    </button>
+    <p>Ketuk amplop untuk membukanya</p>
+  </main>
+
+  <!-- Isi surat -->
+  <article id="letter" hidden>
+    <h1 tabindex="-1">Aku minta maaf</h1>
+
+    <p>Untuk kamu,</p>
+
+    <p>
+      Aku menulis ini karena ada hal yang pengen aku sampein ke kamu.
+      Aku sadar sikap sama omongan aku kadang bikin kamu sakit hati atau gimana.
+      Itu salahku, dan aku tidak ingin mencari-cari alasan.
+      Jujur aku gatau ra salah aku apa sampe kamu ngudahin hubungan ini, karena kamu juga gaada omongan sebelumnya.
+    </p>
+
+    <p>Kalo boleh aku ngomong, jujur kamu penting banget dihidupku ra. Mamah, papah, sama temen teemen aku aja sampe ngomong kalo aku lebih sayang kamu dibanding diri aku sendiri.</p>
+
+    <p>
+      Aku bakal berusahan semaksimal mungkin untuk kamu bisa balik ke aku ra
+      aku gamau udahan sama kamu sebenernya. Kalopun kemaren aku maksa gamau udahan
+      ujung ujungnya kan sama aja, tetep bakal udahan jugaa kan. Semoga kamu kasih aku
+      satu kali lagi kesempatan untuk memperbaiki ini semua ra, aku masih terlalu sayang 
+      sama kamu. Tapi kalo aku udah gaada tempat dihati kamu aku bisa apaa, cuman bisa 
+      salahin diri aku sendiri, karena aku yang buat hubungan kita kayak gini kan ra.
+    </p>
+
+    <p>
+      Kamu gak harus jawab sekarang kok, aku juga udah bilang ke kamu aku minta kepastiannya kapan.
+      Tapi semoga ajaa jawaban kamu sesuai dengan ekspetasi aku ya ra hahahaha, aku terlalu berharap
+      kalo kamu balik ke aku ra. I LOVE YOU NADIRA❤️❤️❤️.
+    </p>
+
+    <p>Dengan tulus,<br>Dimas</p>
+
+    <div class="act">
+      <button class="yes" data-r="Terima kasih sudah memaafkanku. Tolong kabari aku ya, supaya aku tahu.">
+        Aku maafkan
+      </button>
+      <button data-r="Tidak apa-apa. Aku akan menunggu dan menghargai waktumu.">
+        Aku butuh waktu
+      </button>
+    </div>
+
+    <p id="reply" role="status"></p>
+  </article>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+
+    // Buka surat saat amplop diketuk
+    $('#env').onclick = () => {
+      $('#cover').hidden = true;
+      $('#letter').hidden = false;
+      $('#letter h1').focus();
+    };
+
+    // Tampilkan pesan sesuai tombol yang dipilih
+    document.querySelectorAll('.act button').forEach((button) => {
+      button.onclick = () => {
+        $('#reply').textContent = button.dataset.r;
+      };
+    });
+  </script>
+</body>
+</html>
